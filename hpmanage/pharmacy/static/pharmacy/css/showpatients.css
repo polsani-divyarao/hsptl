@@ -1,0 +1,127 @@
+/* Styles for patient list display */
+:root {
+  --bg-start: #f0f6ff;
+  --bg-end: #f2fff6;
+  --accent-1: #2563eb;
+  --accent-2: #06b6d4;
+  --muted: #5b6b78;
+  --card-bg: #ffffff;
+  --border: #e6eef8;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  padding: 40px 20px;
+  background: linear-gradient(135deg, var(--bg-start), var(--bg-end));
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--muted);
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 12px;
+}
+
+h1 {
+  margin: 0 0 8px 0;
+  font-size: 2rem;
+  color: #0b2a4a;
+  text-align: center;
+  font-weight: 700;
+}
+
+.list-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.list-subtitle {
+  color: #64748b;
+  font-size: 1rem;
+  margin: 0;
+  margin-top: 4px;
+}
+
+.patient-card {
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 15px rgba(17, 24, 39, 0.08);
+  border: 1px solid var(--border);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.patient-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(37, 99, 235, 0.1);
+}
+
+.patient-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.patient-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(230, 238, 248, 0.5);
+}
+
+.patient-item:last-child {
+  border-bottom: none;
+}
+
+.patient-label {
+  font-weight: 700;
+  color: #0b2a4a;
+  font-size: 0.85rem;
+  min-width: 110px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.patient-value {
+  color: #213447;
+  font-size: 0.95rem;
+  word-break: break-word;
+  font-weight: 500;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: #64748b;
+  font-size: 1.1rem;
+}
+
+@media (max-width: 768px) {
+  h1 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+  }
+
+  .patient-card {
+    padding: 16px 20px;
+  }
+
+  .patient-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .patient-label {
+    margin-bottom: 4px;
+  }
+}
